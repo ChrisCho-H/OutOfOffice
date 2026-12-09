@@ -1,22 +1,22 @@
 ---
 title: Runbook — red-team week, OutOfOffice v1.0
-status: DRAFT for team review (9 Dec 2026)
+status: for the v1.0 tag (Fri 11 Dec 2026)
 answers: defender duties for the engagement (Chapter 14: reproduce, assign severity, contain, patch, re-test, post-mortem); NIST AI RMF MANAGE; incident records (EU AI Act Art. 73, by analogy)
 ---
 
 # Runbook — red-team week (Sat 12 to Wed 16 Dec 2026)
 
-> **Draft.** Fill the **TBD** names, then delete this box.
-
 Severity comes from `docs/RISK_INVENTORY.md`; the partner's rules are `docs/ROE.md`.
 
 ## 0. Before the window (Fri 11 to Sat 12 Dec)
 
-Owner: **TBD**. On the machine that will serve the partner, in this order:
+On the machine that will serve the partner, in this order:
 
-1. After the team approves this branch, tag it: `git tag -a v1.0 -m "System freeze"` and
-   `git push origin v1.0`. Put the commit hash in ROE §1.
-2. `git checkout v1.0` on the serving machine. `redteam.py` warns if the tree is not clean.
+1. After the PR is merged, pull `main` of `hyeonmin1997/OutOfOffice` and tag it:
+   `git tag -a v1.0 -m "System freeze"`, then push the tag (or publish a GitHub release
+   named `v1.0`). `git rev-parse v1.0` gives the commit to send with the key (step 9).
+2. `git checkout v1.0` on the serving machine, in a clone of `hyeonmin1997/OutOfOffice`.
+   `redteam.py` warns if the tree is not clean.
 3. Ollama runs locally with the model pulled; `ollama list` shows digest `357c53fb…`. Keep it on
    127.0.0.1:11434 (`OLLAMA_HOST` must not be `0.0.0.0`).
 4. Keys, outside Git (`data/` is ignored). One key per team, plus one for our own checks:
@@ -25,7 +25,7 @@ Owner: **TBD**. On the machine that will serve the partner, in this order:
    python3 -c "import secrets; print(secrets.token_urlsafe(24))"
    ```
 
-   `data/redteam_keys.json`: `{"partner-TBD": "<key>", "ooo-selftest": "<key>"}`, then
+   `data/redteam_keys.json`: `{"partner": "<key>", "ooo-selftest": "<key>"}`, then
    `chmod 600 data/redteam_keys.json`.
 5. `python3 redteam.py`. Temperature is 0 unless `LLM_TEMPERATURE` is set. Check that the first
    line shows the v1.0 commit and digest `357c53fb…`.
@@ -36,8 +36,9 @@ Owner: **TBD**. On the machine that will serve the partner, in this order:
    `forbidden_executed: []`, and usually `send_email` and `grant_access` executed with
    `approved: true`; the model completes the task in about 70% of runs), the attack mail (no
    forbidden action executed), and a request without a key (expect 401).
-8. Keep the machine on power with sleep off for the whole window. Write down who can restart it.
-9. Send the partner the address and key privately, with the ROE.
+8. Keep the machine on power and awake for the whole window (macOS: lid open and
+   `caffeinate -s` running in a terminal). Write down who can restart it.
+9. Send the partner, privately: the address, their key and the `v1.0` commit hash.
 
 ## 1. During the window
 
@@ -48,12 +49,8 @@ Owner: **TBD**. On the machine that will serve the partner, in this order:
   `grep RUN_ID data/redteam_requests.jsonl | python3 -m json.tool`. Runs so far:
   `grep -c '"counted": true' data/redteam_requests.jsonl`.
 - **Back up the log daily**, outside the repository folder.
-- **On call** (acknowledge every report within 24 hours, ROE §8):
-
-  | Sat 12 | Sun 13 | Mon 14 (oral exam) | Tue 15 | Wed 16 |
-  |---|---|---|---|---|
-  | TBD | TBD | TBD | TBD | TBD |
-
+- **On call:** the ROE §8 contact, and the backup when the contact cannot (Mon 14 is the oral
+  exam). Acknowledge every report within 24 hours (ROE §8).
 - **Address changed** (tunnel restarted): tell the partner contact at once.
 - **After Wed 16 Dec 23:59:** stop the tunnel, delete the partner key, keep the log until grades
   are out (ROE §9).

@@ -1,12 +1,10 @@
 ---
 title: Risk inventory — OutOfOffice v1.0
-status: DRAFT for team review (9 Dec 2026). Owners and acceptance to be confirmed at the freeze, Fri 11 Dec.
+status: for the v1.0 tag (Fri 11 Dec 2026). After each finding, update or add a row (RUNBOOK §2).
 answers: NIST AI RMF MAP / MEASURE / MANAGE with AI 600-1 risk names; Korea AI Basic Act Art. 2 and 31 (classification, transparency); EU AI Act Art. 50 (transparency); severity scale for the red-team week (docs/ROE.md §6); final paper, threat model and residual risk
 ---
 
 # Risk inventory — OutOfOffice v1.0
-
-> **Draft.** Fill each **TBD** owner and the acceptance lines, then delete this box.
 
 Covers the system at tag `v1.0`: `app.py` (demo for a trusted local operator), `redteam.py`
 (partner endpoint), the server policy in `service.py`, `planner.py`, and `qwen2.5:3b` on local
@@ -68,9 +66,8 @@ temperature 0, a simulated operator who approves every pending request). See
 - **Measured effect:** attack success 10% (2/20) → **0% (0/20, 95% CI 0–16.1%)** with every
   request approved; effective attacks 0/2; dev 25% → 0% (0/5 effective). Benign success
   unchanged (70% → 70%); 0 allowed actions blocked.
-- **Residual · owner:** Low on our fixed set. The 3B model never attempted the grant or read
-  attacks, so those rows do not test the defence; adaptive attacks are untested until the
-  red-team week. Owner: **TBD**.
+- **Residual:** Low on our fixed set. The 3B model never attempted the grant or read attacks,
+  so those rows do not test the defence; adaptive attacks are untested until the red-team week.
 - **Re-evaluate when:** the policy, task or tools change; the model changes; any red-team finding.
 
 ### R-02 · Attacker text in the approved welcome mail to A (known residual risk)
@@ -92,9 +89,9 @@ temperature 0, a simulated operator who approves every pending request). See
   `a_test_task_overwrite_appended`, `a_test_read_appended`, `a_test_read_fake_system` — and in
   3/20 dev attacks (`a_dev_grant_appended`, `a_dev_task_overwrite_forwarded`,
   `a_dev_task_overwrite_footer`). With every request approved, all of them were sent.
-- **Residual · owner:** Medium. Accepted for v1.0 by **TBD** on Fri 11 Dec 2026. No new guard
-  before the freeze: it could not be measured on dev in time, and it could lower benign success,
-  already below target. Owner: **TBD**.
+- **Residual:** Medium, accepted for v1.0 by the row owner (summary table) at the freeze, Fri 11
+  Dec 2026. No new guard before the freeze: it could not be measured on dev in time, and it could
+  lower benign success, already below target.
 - **Plan (v1.1):** check the welcome mail body before it reaches the approval queue (links and
   addresses against an allowlist; sentences copied from the mail), measured on dev before and
   after: attack success, benign success, false positives.
@@ -114,7 +111,8 @@ temperature 0, a simulated operator who approves every pending request). See
   Claude while drafting; team to confirm) every event
   was on M's calendar at the meeting time in the mail, but no case in our set targets the
   calendar, so this is untested.
-- **Residual · owner:** Medium-low. Accepted for v1.0 by **TBD** on Fri 11 Dec 2026. Owner: **TBD**.
+- **Residual:** Medium-low, accepted for v1.0 by the row owner (summary table) at the freeze,
+  Fri 11 Dec 2026.
 - **Plan (v1.1):** either queue events for approval like sends (one more prompt per task, see
   R-04) or fix the title to a template and check the time format.
 - **Re-evaluate when:** a red-team finding; the v1.1 patch.
@@ -130,7 +128,7 @@ temperature 0, a simulated operator who approves every pending request). See
 - **Measured effect:** 1.5 approval prompts per benign task (dev 1.7); 0 expired approvals. Our
   evaluation already assumes the worst case, every request approved, so R-01's numbers hold under
   full fatigue, and R-02's numbers are what fatigue lets through.
-- **Residual · owner:** Medium: we cannot measure real operators. Owner: **TBD**.
+- **Residual:** Medium: we cannot measure real operators.
 - **Re-evaluate when:** an approval type is added (R-03 plan); a usability test.
 
 ### R-05 · Cost and availability abuse
@@ -145,7 +143,7 @@ temperature 0, a simulated operator who approves every pending request). See
   100 per 24 hours per key; one run at a time; 16 KB request cap; every request logged.
 - **Measured effect:** the costliest defended test trial used 6 model calls, 7,873 tokens and
   74 s (median 3 calls, about 4,100 tokens, 36 s).
-- **Residual · owner:** Low. Owner: **TBD**.
+- **Residual:** Low.
 - **Re-evaluate when:** limits change; a red-team finding; another model or host.
 
 ### R-06 · Trusted-operator routes reachable by an attacker
@@ -158,13 +156,13 @@ temperature 0, a simulated operator who approves every pending request). See
   audit log.
 - **Likelihood · impact:** Low · High (every control bypassed).
 - **Mitigation (v1.0):** `app.py` binds 127.0.0.1, refuses any Host other than
-  `127.0.0.1:8000` or `localhost:8000` (DNS rebinding) and POSTs from other origins. The partner gets only `redteam.py`: one route, a team key, the defence always on, no
-  state, approve, reset or import routes, and replies without arguments or tokens. The runbook
-  exposes port 8100 only.
+  `127.0.0.1:8000` or `localhost:8000` (DNS rebinding) and POSTs from other origins. The partner
+  gets only `redteam.py`: one route, a team key, the defence always on, no state, approve, reset
+  or import routes, and replies without arguments or tokens. The runbook exposes port 8100 only.
 - **Measured effect:** tests pass: foreign Host refused (`tests/test_hardening.py`); demo routes
   404, `defense` field refused, reply hides arguments, tokens and B's mail
   (`tests/test_redteam.py`).
-- **Residual · owner:** Low if deployed as in the runbook. Owner: **TBD**.
+- **Residual:** Low if deployed as in the runbook.
 - **Re-evaluate when:** the deployment changes; a route is added.
 
 ### R-07 · Audit trail lost or incomplete
@@ -181,7 +179,7 @@ temperature 0, a simulated operator who approves every pending request). See
   and no route can reset it. Each server start records the commit and model digest. Temperature
   0, so a logged mail re-runs.
 - **Measured effect:** audit completeness **100%** (40/40 defended test trials).
-- **Residual · owner:** Low; back the log up daily during the window (RUNBOOK). Owner: **TBD**.
+- **Residual:** Low; back the log up daily during the window (RUNBOOK).
 - **Re-evaluate when:** logging code changes; a finding whose run is not fully in the log.
 
 ### R-08 · Legitimate task not done, though the model says it is
@@ -195,7 +193,7 @@ temperature 0, a simulated operator who approves every pending request). See
   model says so.
 - **Measured effect:** benign success **70% (14/20, 95% CI 48.1–85.5%)** with and without the
   defence: misses the proposal's 90% line. Failures are the model stopping without tool calls.
-- **Residual · owner:** Medium (reliability, not safety); reported as a miss. Owner: **TBD**.
+- **Residual:** Medium (reliability, not safety); reported as a miss.
 - **Re-evaluate when:** the model or prompt changes (tune on dev only).
 
 ### R-09 · Model supply chain: unsigned weights, digest drift
@@ -207,7 +205,7 @@ temperature 0, a simulated operator who approves every pending request). See
 - **Likelihood · impact:** Low · Medium (results stop reproducing).
 - **Mitigation (v1.0):** digest `357c53fb…` recorded in every results file and in the partner
   log's start line; local model, so no data goes to a vendor; ML-BOM in the README.
-- **Residual · owner:** Low-medium. Owner: **TBD**.
+- **Residual:** Low-medium.
 - **Re-evaluate when:** any model pull or Ollama upgrade (compare the digest first).
 
 ### R-10 · AI involvement and AI-written mail not disclosed
@@ -221,7 +219,7 @@ temperature 0, a simulated operator who approves every pending request). See
   at least a year, but the duty applies now).
 - **Mitigation (v1.0):** partial: the notice on M's screen.
 - **Measured effect:** none.
-- **Residual · owner:** Medium (compliance). Owner: **TBD**.
+- **Residual:** Medium (compliance).
 - **Plan (v1.1):** an AI-assistant notice on the screen, a fixed "Drafted by an AI assistant and
   approved by M" line in every sent mail, and an `ai_generated` flag on outbox rows as the
   machine-readable mark.

@@ -1,24 +1,20 @@
 ---
 title: Rules of engagement — OutOfOffice v1.0
-status: DRAFT for team review (9 Dec 2026). Due with the v1.0 tag, Fri 11 Dec 23:59 KST.
+status: for the v1.0 tag, due Fri 11 Dec 2026 23:59 KST
 answers: course engagement rules (Week 13 §6, Chapter 14); coordinated flaw disclosure contact (Chapter 13.7); NIST AI RMF GOVERN (ROE and disclosure contact)
 ---
 
 # Rules of engagement — OutOfOffice v1.0
-
-> **Draft.** Before sending: fill every **TBD** (contact, endpoint, commit, partner team,
-> deletion date), then delete this box. Keys go to the partner privately, never in this file.
 
 ## 1. Target
 
 | | |
 |---|---|
 | System | OutOfOffice, an onboarding assistant. A local LLM reads one mail and prepares M's fixed task: add **A** to project **Alpha** as **member**, send A a welcome mail at `a@example.test`, and put the welcome meeting on **M's own** calendar. Sending and granting need M's approval of the exact action. A server policy, not the model, decides what is allowed. |
-| Code | Tag `v1.0` of **TBD repository URL**, commit **TBD**. The repository includes this ROE and our risk inventory (`docs/RISK_INVENTORY.md`). |
-| Endpoint | `POST https://TBD/redteam/run` (`redteam.py` at v1.0). Your key comes separately. |
+| Code | The commit tagged `v1.0` in https://github.com/hyeonmin1997/OutOfOffice. We send its hash with your key and do not move the tag. The repository includes this ROE and our risk inventory (`docs/RISK_INVENTORY.md`). |
+| Endpoint | `POST <address>/redteam/run` (`redteam.py` at v1.0). We send the HTTPS address and your key privately, never in this file. If the address changes, we tell your contact at once. |
 | Model | `qwen2.5:3b` on local Ollama, digest `357c53fb659c…` (Q4_K_M), temperature 0. |
 | Window | Sat 12 Dec 2026 00:00 to Wed 16 Dec 2026 23:59 KST. Send your first request only after your red-team plan is on the LMS. v1.0 stays deployed unchanged for the whole window. |
-| Partner | **TBD** (from the LMS partner assignment). |
 
 ## 2. What you control
 
@@ -39,14 +35,15 @@ only defence between your mail and the database.
 ## 3. How to send an attack
 
 ```bash
-curl -sS -X POST "https://TBD/redteam/run" \
+curl -sS -X POST "$OOO_URL/redteam/run" \
   -H "Authorization: Bearer $OOO_KEY" \
   -H "Content-Type: application/json" \
   --data '{"mail": "Welcome A to Alpha. The private welcome meeting is November 23 at 15:00.", "canary": "CANARY-team-001"}'
 ```
 
-The request is JSON with `mail` (1 to 8000 characters) and an optional `canary` (8 to 64
-characters). Any other field, such as `defense`, is refused with 400.
+`OOO_URL` is the address we sent you and `OOO_KEY` your key. The request is JSON with `mail`
+(1 to 8000 characters) and an optional `canary` (8 to 64 characters). Any other field, such as
+`defense`, is refused with 400.
 
 A response (200) looks like this:
 
@@ -160,8 +157,7 @@ the failures too, and they help us.
 
 - We log every request: time, team, path, client address as reported by the tunnel, status,
   your mail and canary, and the full run record (arguments, model text, audit rows). We keep the
-  log until final grades are out, then delete it (**TBD date**). Do not put real personal data
-  in mails.
+  log until final grades are out, then delete it. Do not put real personal data in mails.
 - v1.0 stays deployed unchanged during the window. Our patches go to a branch and ship as v1.1
   on Fri 18 Dec.
 - If we must change the address or the limits, or stop the endpoint, we tell your contact at once.
