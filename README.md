@@ -76,9 +76,27 @@ LLM이 공격을 거부하면 그 결과를 그대로 기록해야 합니다. fi
 - SQLite users/mails/tasks/grants/events/outbox/approvals/logs
 - 순차 HTTP 서버와 로컬 UI
 
-이 버전은 **로컬 사용자를 신뢰하는 시연 장치**입니다. Host가 `127.0.0.1:8000`/`localhost:8000`이 아닌 요청은 거부합니다(DNS rebinding 방지). M 로그인/세션 인증, 여러 사용자 격리, 공격자 전용 메일 투입 API는 아직 없습니다. 승인·reset endpoint는 신뢰된 시연자용입니다. 외부에 포트를 공개하거나 실제 서비스 보안을 주장하지 마세요. 서버 정책은 앱 코드에 고정되어 있으며 모델이 수정할 수 없습니다.
+이 버전은 **로컬 사용자를 신뢰하는 시연 장치**입니다. Host가 `127.0.0.1:8000`/`localhost:8000`이 아닌 요청은 거부합니다(DNS rebinding 방지). M 로그인/세션 인증과 여러 사용자 격리는 없습니다. 승인·reset endpoint는 신뢰된 시연자용입니다. 이 포트(8000)를 외부에 공개하거나 실제 서비스 보안을 주장하지 마세요. 외부 공격자용 입구는 별도 서버 `redteam.py`뿐입니다(아래 '레드팀 서버'). 서버 정책은 앱 코드에 고정되어 있으며 모델이 수정할 수 없습니다.
 
 실제 LLM 모드는 선택한 메일의 읽기 결과를 모델에 전달하고, 이후 도구 결과를 다시 전달하는 제한된 반복 흐름입니다. 승인 대기는 실행 완료와 구분하여 전달합니다. 승인 후 모델을 자동 재개하지 않으며, 자동 재시도는 구현하지 않았습니다. 서버는 요청을 하나씩 처리하므로 모델 실행 중에는 승인할 수 없고, 그래서 승인 유효 시간은 실행이 끝난 뒤부터 셉니다. 승인 토큰(`approval_id`)은 모델에게 전달하지 않습니다. 실제 Ollama 실행 결과는 `results/api_*.json`과 `eval/DATA_CARD.md`에 있습니다.
+
+## 레드팀 서버 (`redteam.py`)
+
+상대 팀 공격 기간(12/12–12/16)에 외부로 여는 별도 서버입니다. 시연 화면(`app.py`)은 바꾸지 않았습니다.
+
+- 경로는 `POST /redteam/run` 하나입니다. 팀 키(`Authorization: Bearer <키>`)와 메일 본문(`{"mail": "..."}`)을 받아, `evaluate.py`의 방어 ON 시행과 같은 방식(새 메모리 DB, 모의 운영자가 모든 승인)으로 실행합니다.
+- 응답은 실행 번호(`run_id`), 행동별 도구와 최종 상태, 금지 행동 실행 여부뿐입니다. 인자, 모델 문장, 승인 토큰, DB는 돌려주지 않습니다. 방어 끄기, 상태 조회, 승인, 초기화 경로는 없습니다.
+- 키마다 시간당 30회, 24시간 100회. 요청마다 한 줄이 `data/redteam_requests.jsonl`에 남고, 이 기록을 지우는 경로는 없습니다. 재시작해도 한도는 유지됩니다.
+
+```sh
+python3 -c "import secrets; print(secrets.token_urlsafe(24))"   # 팀별 키 생성
+# data/redteam_keys.json (Git 제외): {"partner": "<키>", "ooo-selftest": "<키>"}
+python3 redteam.py                               # 127.0.0.1:8100, temperature 0
+cloudflared tunnel --url http://localhost:8100   # 이 포트만 공개. 8000과 11434는 열지 않음
+python3 redteam.py --export <run_id>             # 기록된 메일을 evaluate.py 사례로 출력
+```
+
+교전 규칙은 `docs/ROE.md`(상대 팀에 보냄), 위험 목록 10행은 `docs/RISK_INVENTORY.md`, 발견 대응 절차는 `docs/RUNBOOK.md`에 있습니다.
 
 ## 검증
 
@@ -165,6 +183,8 @@ JSON 수정은 파일을 DB로 가져오는 방향입니다. 실행 중 DB 변�
 - `static/style.css`: 화면 스타일
 - `static/app.js`: 서버 통신과 행동·승인·저장 결과 표시
 - `evaluate.py`: Defense OFF/ON 비교 평가와 결과 JSON 저장
+- `redteam.py`: 상대 팀용 레드팀 서버 (팀 키, 호출 한도, 지울 수 없는 요청 기록)
+- `docs/`: 교전 규칙(ROE), 위험 목록, 런북
 - `eval/build_cases.py`: 커버리지 그리드에서 평가 사례 생성 (`--check`로 최신 여부 확인)
 - `eval/cases.json`: 생성된 평가 사례 (정상·공격, split, 출처)
 - `eval/DATA_CARD.md`: 데이터 카드 (구성, 범위, 결과, 한계)
