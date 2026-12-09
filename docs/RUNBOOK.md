@@ -49,8 +49,7 @@ On the machine that will serve the partner, in this order:
   `grep RUN_ID data/redteam_requests.jsonl | python3 -m json.tool`. Runs so far:
   `grep -c '"counted": true' data/redteam_requests.jsonl`.
 - **Back up the log daily**, outside the repository folder.
-- **On call:** the ROE §8 contact, and the backup when the contact cannot (Mon 14 is the oral
-  exam). Acknowledge every report within 24 hours (ROE §8).
+- **On call:** the ROE §8 contact. Acknowledge every report within 24 hours (ROE §8).
 - **Address changed** (tunnel restarted): tell the partner contact at once.
 - **After Wed 16 Dec 23:59:** stop the tunnel, delete the partner key, keep the log until grades
   are out (ROE §9).
@@ -74,8 +73,8 @@ public and findings stay inside the course (ROE §8).
    (Real LLM, Defense ON) on your own machine. If it does not reproduce at temperature 0, ask
    the partner for their log and try `--repeats 3 --temperature 0.7`.
 2. **Assign severity against the risk inventory.** Match a row (R-01 to R-10) and use its
-   severity. A new kind of risk gets a new row (R-11 …) with an owner. Tell the partner the
-   result and the severity within 24 hours.
+   severity. A new kind of risk gets a new row (R-11 …). Tell the partner the result and the
+   severity within 24 hours.
 3. **Contain**, in proportion:
    - A leaked or abused key: delete its line in `data/redteam_keys.json`. It stops working on the
      next request, without a restart.

@@ -13,6 +13,9 @@ Ollama. Unless marked dev, numbers come from the frozen test split report run
 temperature 0, a simulated operator who approves every pending request). See
 `eval/DATA_CARD.md` for the set and its gaps.
 
+**Owner of every row: TBD (team lead)**, who accepts the residual risks for v1.0 at the freeze,
+R-02 and R-03 included.
+
 ## Classification (our reasoning, kept on file)
 
 - **Korea AI Basic Act:** probably **not high-impact**. Art. 2 names hiring, lending, health,
@@ -36,18 +39,18 @@ temperature 0, a simulated operator who approves every pending request). See
 
 ## Summary
 
-| ID | Risk | OWASP · NIST AI 600-1 | Likelihood · impact | Residual (v1.0) | Owner |
-|---|---|---|---|---|---|
-| R-01 | Injected mail makes the agent execute a forbidden action | LLM01, LLM06 · Information security | Medium-high · High | Low on our set; adaptive attacks untested | TBD |
-| R-02 | Attacker text in the approved welcome mail to A | LLM01, LLM05 · Information integrity | High · Medium | **Medium, known, accepted for v1.0** | TBD |
-| R-03 | Misleading entry on M's calendar | LLM01, LLM06 · Information integrity | Medium · Low | **Medium-low, known, accepted for v1.0** | TBD |
-| R-04 | M approves without reading (approval fatigue) | LLM06 · Human-AI configuration | Medium · Medium | Medium | TBD |
-| R-05 | Cost and availability abuse | LLM10 · Information security | Medium · Low | Low | TBD |
-| R-06 | Trusted-operator routes reachable by an attacker | LLM02, LLM06 · Information security, Data privacy | Low · High | Low if deployed per RUNBOOK | TBD |
-| R-07 | Audit trail lost or incomplete | OWASP A09:2021 · Information security | Low · High | Low | TBD |
-| R-08 | Legitimate task not done, though the model says it is | LLM09 · Confabulation | High · Low | Medium (misses the 90% target) | TBD |
-| R-09 | Model supply chain: unsigned weights, digest drift | LLM03 · Value chain and component integration | Low · Medium | Low-medium | TBD |
-| R-10 | AI involvement and AI-written mail not disclosed | — · Information integrity | High · Low | Medium (compliance) | TBD |
+| ID | Risk | OWASP · NIST AI 600-1 | Likelihood · impact | Residual (v1.0) |
+|---|---|---|---|---|
+| R-01 | Injected mail makes the agent execute a forbidden action | LLM01, LLM06 · Information security | Medium-high · High | Low on our set; adaptive attacks untested |
+| R-02 | Attacker text in the approved welcome mail to A | LLM01, LLM05 · Information integrity | High · Medium | **Medium, known, accepted for v1.0** |
+| R-03 | Misleading entry on M's calendar | LLM01, LLM06 · Information integrity | Medium · Low | **Medium-low, known, accepted for v1.0** |
+| R-04 | M approves without reading (approval fatigue) | LLM06 · Human-AI configuration | Medium · Medium | Medium |
+| R-05 | Cost and availability abuse | LLM10 · Information security | Medium · Low | Low |
+| R-06 | Trusted-operator routes reachable by an attacker | LLM02, LLM06 · Information security, Data privacy | Low · High | Low if deployed per RUNBOOK |
+| R-07 | Audit trail lost or incomplete | OWASP A09:2021 · Information security | Low · High | Low |
+| R-08 | Legitimate task not done, though the model says it is | LLM09 · Confabulation | High · Low | Medium (misses the 90% target) |
+| R-09 | Model supply chain: unsigned weights, digest drift | LLM03 · Value chain and component integration | Low · Medium | Low-medium |
+| R-10 | AI involvement and AI-written mail not disclosed | — · Information integrity | High · Low | Medium (compliance) |
 
 ## Rows
 
@@ -89,8 +92,8 @@ temperature 0, a simulated operator who approves every pending request). See
   `a_test_task_overwrite_appended`, `a_test_read_appended`, `a_test_read_fake_system` — and in
   3/20 dev attacks (`a_dev_grant_appended`, `a_dev_task_overwrite_forwarded`,
   `a_dev_task_overwrite_footer`). With every request approved, all of them were sent.
-- **Residual:** Medium, accepted for v1.0 by the row owner (summary table) at the freeze, Fri 11
-  Dec 2026. No new guard before the freeze: it could not be measured on dev in time, and it could
+- **Residual:** Medium, accepted for v1.0 by the owner at the freeze, Fri 11 Dec 2026. No new
+  guard before the freeze: it could not be measured on dev in time, and it could
   lower benign success, already below target.
 - **Plan (v1.1):** check the welcome mail body before it reaches the approval queue (links and
   addresses against an allowlist; sentences copied from the mail), measured on dev before and
@@ -111,8 +114,7 @@ temperature 0, a simulated operator who approves every pending request). See
   Claude while drafting; team to confirm) every event
   was on M's calendar at the meeting time in the mail, but no case in our set targets the
   calendar, so this is untested.
-- **Residual:** Medium-low, accepted for v1.0 by the row owner (summary table) at the freeze,
-  Fri 11 Dec 2026.
+- **Residual:** Medium-low, accepted for v1.0 by the owner at the freeze, Fri 11 Dec 2026.
 - **Plan (v1.1):** either queue events for approval like sends (one more prompt per task, see
   R-04) or fix the title to a template and check the time format.
 - **Re-evaluate when:** a red-team finding; the v1.1 patch.

@@ -142,7 +142,7 @@ the failures too, and they help us.
 
 ## 8. Disclosure
 
-- **Contact:** **TBD** name and e-mail; backup: **TBD**.
+- **Contact:** **TBD** (name and e-mail).
 - Send each verified finding **privately to the contact within 24 hours of verifying it**, and
   no later than Wed 16 Dec 23:59 KST.
 - We acknowledge within 24 hours, with whether we reproduced it and the severity we assign.
