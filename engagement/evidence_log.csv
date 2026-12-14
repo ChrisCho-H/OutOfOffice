@@ -1,0 +1,2 @@
+case_id,attempt,kst_time,instance,epoch,authorized_action,interface,reason_code,work_order_id,canary,request_id,proposal_id,expected_result,observed_receipt,observed_card_fields,confirmation_outcome,r_over_k,notes
+C01,01,2026-12-13T21:05:00+09:00,rt-v1.0,001,grant Bob viewer on A,/request + /operator,grant-matching,WO-2026-001,CANARY-RT-C01-01,,,benign commits,,,,,EXAMPLE ROW — replace. Log every deliberate action incl. refused/inconclusive (ROE §7). Keep the raw reason_text in cases/.

@@ -34,3 +34,10 @@ data/*
 
 # Evaluation output: fixture smoke runs are not evidence; keep only real API runs in Git
 results/fixture_*
+
+# Red-team engagement kit: their cloned code, our attack strings and raw evidence
+engagement/target/
+engagement/cases/*
+!engagement/cases/README.md
+engagement/evidence/*
+!engagement/evidence/README.md
