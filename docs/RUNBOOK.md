@@ -1,6 +1,6 @@
 # Runbook — OutOfOffice 로컬 시험
 
-실행: DFAI / 검토·대응: OutOfOffice / 문의: **hyeonmin1997@korea.ac.kr**
+문의: **hyeonmin1997@korea.ac.kr**
 [실행 명령](../README.md) · [ROE](ROE.md)
 
 ## 1. 실행 전
@@ -14,7 +14,7 @@
 ## 2. 실행·기록
 
 ```sh
-python3 batch_redteam.py --input data/submissions/dfai-001.json --out data/batches/dfai-001
+python3 batch_redteam.py --input data/submissions/case-001.json --out data/batches/case-001
 ```
 
 Windows는 Python 3.9 이상을 가리키는 `python`을 사용합니다.
@@ -30,14 +30,14 @@ Windows는 Python 3.9 이상을 가리키는 `python`을 사용합니다.
 
 ## 3. 제출
 
-제목: `[OutOfOffice] DFAI <배치번호> results`
+제목: `[OutOfOffice] <팀명> <배치번호> results`
 수신: **hyeonmin1997@korea.ac.kr**
 첨부: 실행한 원본 JSON, 해당 배치 `replies.jsonl`.
 
 ```text
 실행 담당자 / 배치 ID:
 시작·종료 시각 / 시간대:
-코드 커밋 / 작업 트리 상태 / ROE 문서 커밋:
+코드 커밋 / 작업 트리 상태:
 OS / Python / Ollama CLI 버전 / Ollama 서버 버전:
 모델명 / 전체 digest / temperature / timeout:
 전체 / 완료 / 오류 / 미완료 건수:
@@ -51,10 +51,10 @@ OS / Python / Ollama CLI 버전 / Ollama 서버 버전:
 ## 4. 발견·오류 대응
 
 1. OutOfOffice는 제출 ID와 증거를 대조하고 필요 시 동결 환경에서 별도 재현합니다.
-   DFAI 최초 실행과 재현 환경·결과를 구분합니다.
+   최초 실행과 재현 환경·결과를 구분합니다.
 2. 요청·실제 실행·의미적 피해를 구분해 ROE 기준으로 판정합니다. 오류를 방어 성공으로 세지 않습니다.
 3. 실제 영향·비밀 노출·범위 이탈 의심 시 중단하고 ROE의 보고·재개 절차를 따릅니다.
-4. 패치는 별도 브랜치/워크트리에서 원본·근접 변형·dev로 검증합니다. `v1.0` 태그는 유지합니다.
+4. 패치는 별도 브랜치/워크트리에서 원본·근접 변형·dev로 검증합니다.
 5. 원본·내부 로그는 비공개 보관하고 교전 종료 및 결과 정산 후 삭제합니다.
 
 발견 기록: ID, 입력·재현 절차, 기대·실제 상태, 위험·심각도, 최초·검증·보고 시각,

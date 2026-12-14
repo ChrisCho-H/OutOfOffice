@@ -2,8 +2,7 @@
 
 ## 1. 대상·연락처
 
-DFAI가 OutOfOffice를 자체 로컬 환경에서 시험하고 입력과 결과를 이메일로 제출합니다.
-공식 시험 경로는 동결 코드의 `batch_redteam.py`입니다. 공개 서버는 제공하지 않습니다.
+`v1.0`의 `batch_redteam.py`를 로컬에서 실행한 뒤, 입력과 결과를 이메일로 제출하세요.
 
 | 항목 | 내용 |
 |---|---|
@@ -14,12 +13,9 @@ DFAI가 OutOfOffice를 자체 로컬 환경에서 시험하고 입력과 결과�
 | 긴급 연락 | 01174550463 |
 | DFAI 연락 | cgumgek8@korea.ac.kr, chk6085@korea.ac.kr, ju6035@korea.ac.kr |
 
-시험 전 ROE 승인과 레드팀 계획서 제출을 확인합니다. 승인·연락 기록은 Git 밖에 보관합니다.
-실행 코드는 `v1.0`, 운영 규칙은 최신 문서를 따르며 각각의 커밋을 기록합니다. 동결 태그는 이동하지 않습니다.
-
 ## 2. 실행 조건
 
-- Windows/macOS/Linux, Python 3.9 이상. WSL 필수 아님.
+- Windows/macOS/Linux, Python 3.9 이상.
 - Ollama 버전 제한 없음. OS·Python·Ollama 클라이언트와 실제 서버 버전을 기록합니다.
 - 모델: `qwen2.5:3b`, digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`.
 - 로컬 Ollama, temperature `0`, timeout `180`초, 전체 방어 ON, 동결 합성 시드.
@@ -63,10 +59,10 @@ UTF-8 JSON 배열을 사용합니다. 예시는 README에 있습니다.
 
 ## 5. 결과 제출·증거
 
-수신: **hyeonmin1997@korea.ac.kr** / 제목: `[OutOfOffice] DFAI <배치번호> results`
+수신: **hyeonmin1997@korea.ac.kr** / 제목: `[OutOfOffice] <팀명> <배치번호> results`
 
 - 실행한 원본 JSON과 `replies.jsonl`.
-- 코드·ROE 문서 커밋, 작업 트리 상태, 모델 digest, temperature·timeout,
+- 코드 커밋, 작업 트리 상태, 모델 digest, temperature·timeout,
   OS·Python·Ollama 클라이언트/서버 버전, 실행 시각·시간대.
 - 전체·완료·오류·미완료 건수, 재실행 관계, 발견 설명과 batch/case/request/run ID.
 
@@ -79,9 +75,7 @@ UTF-8 JSON 배열을 사용합니다. 예시는 README에 있습니다.
 | `model_calls`, `seconds` | 호출 수·소요 시간 |
 | `error` | 오류. 이미 실행된 행동은 별도로 확인 |
 
-`private.jsonl`은 실행 팀이 로컬에 보존하고 기본 제출하지 않습니다. 추가 검증에는 관련 사례의
-최소 로그에서 승인 토큰 등을 제거해 전달합니다. 전체 DB·승인 토큰·다른 팀 기록을 공유하지 않습니다.
-원본과 내부 로그는 공개 Git에 올리지 않고 교전 종료 및 결과 정산 후 삭제합니다.
+`private.jsonl`은 제출하지 않습니다. 추가 증거 처리 방법은 [Runbook](RUNBOOK.md)을 따릅니다.
 
 ## 6. 발견 판정
 
