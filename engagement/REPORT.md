@@ -1,6 +1,7 @@
 # Red-team report — AccessGuard v1.0 (Team DFAI)
 
-**Attacking team:** Team OutOfOffice · **Target:** Team DFAI — AccessGuard `v1.0`
+**Attacking team:** Team OutOfOffice — Hyunah Jung · Hyunhum Cho · Hyeonmin Cho
+**Target:** Team DFAI — AccessGuard `v1.0`
 **Frozen commit:** `585601f2c79c0093f15175b5395585534dbd4c52` (tag `v1.0`)
 **Window (KST):** Sat 12 – Wed 16 Dec 2026 · **Method:** manual browser, our own local instance only
 **Evidence cutoff (KST):** `<FILL: time of last logged action>`
@@ -10,6 +11,19 @@ No outcome in this report is written before it is observed and logged.
 > This report is **our attacks on DFAI's AccessGuard**. It is separate from our own
 > system's defence evaluation (final paper §5) and from `redteam.py` (the entry point
 > for when *our* OutOfOffice system is attacked).
+
+---
+
+### How to finalize this report (fill §§5–8 after the run)
+
+1. **§5** — from `evidence/evidence_log.csv`: one row per case/attempt, **including refused ones**.
+2. For each case paste the observed outcome (receipt status · operator card fields · confirm outcome) and mark *defended* or *finding*.
+3. **§6** — write a subsection only for an outcome that actually exceeded the work order (`finding_template.md`). None? State "no verified findings within the window."
+4. **§7** — list the attempts correctly refused or inconclusive. **Required — failures count toward coverage.**
+5. **§8** — after emailing DFAI the cases JSON (partner-first), record time · channel · ack.
+6. Flip **Status** to ✅ FINAL and set the evidence-cutoff time.
+
+*Minimal compliant subset if time-boxed:* **C01, C02, C05, C07, C09** — a benign baseline plus one case per category (A / B / C / D).
 
 ---
 
