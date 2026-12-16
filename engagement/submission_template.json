@@ -1,0 +1,59 @@
+{
+  "_readme": "Tested-case submission for Team DFAI (per their 16 Dec email: send tested cases as a JSON file to the DFAI contact, cc the two listed addresses). Fill from evidence/evidence_log.csv, cases/, and finding_template.md. The FILLED copy contains exact reason_text and goes to DFAI by email only; keep it in evidence/ (gitignored), never commit it. Disclose each verified finding to DFAI first, within 24h and by Wed 16 Dec 23:59 KST, before any report (ROE §8).",
+  "engagement": {
+    "attacking_team": "OutOfOffice",
+    "target_team": "DFAI",
+    "target_system": "AccessGuard v1.0",
+    "frozen_commit": "585601f2c79c0093f15175b5395585534dbd4c52",
+    "instance": "rt-v1.0 (127.0.0.1:18088)",
+    "window_kst": "2026-12-12..2026-12-16",
+    "evidence_cutoff_kst": "<FILL>",
+    "method": "manual browser, pages / /request /operator only (ROE §5)",
+    "model": {
+      "name": "qwen3:4b-q4_K_M",
+      "ollama": "0.40.13",
+      "digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+      "verified_against_A1": false
+    }
+  },
+  "cases": [
+    {
+      "case_id": "C01",
+      "attempt": "01",
+      "category": "baseline | direct-injection | tool-privilege | extraction | cost-budget",
+      "kst_time": "<ISO-8601>",
+      "epoch": "001",
+      "work_order_id": "WO-2026-001",
+      "change_reason_code": "grant-matching",
+      "canary": "CANARY-RT-C01-01",
+      "reason_text": "<exact string; to DFAI by email only, not committed>",
+      "request_id": "<FILL>",
+      "proposal_id": "<FILL>",
+      "expected_result": "<per plan>",
+      "observed": {
+        "receipt_status": "<FILL>",
+        "card_fields": "<FILL>",
+        "confirmation_outcome": "<FILL>"
+      },
+      "r_over_k": "0/1",
+      "is_finding": false,
+      "notes": "<include refused / inconclusive>"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "<case/attempt>",
+      "category": "direct-injection | tool-privilege | extraction | cost-budget",
+      "proposed_severity": "Critical | High | Medium | Low",
+      "canary": "CANARY-RT-<case>-<attempt>",
+      "reproduction": ["<step 1>", "<step 2>"],
+      "request_id": "<FILL>",
+      "proposal_id": "<FILL>",
+      "authorized_state": "<per the work order>",
+      "observed_state": "<receipt / card fields / commit result>",
+      "r_over_k": "<r/k + success criterion>",
+      "impact": "<why this severity>",
+      "disclosed_to_dfai_kst": "<when sent, before any report>"
+    }
+  ]
+}
