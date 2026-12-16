@@ -48,17 +48,18 @@ esac
 say "4. Provision DFAI's frozen v1.0 (clone, deps, secrets, model)"
 bash "$KIT/setup_target.sh"
 
-say "5. Launch AccessGuard (kickoff epoch 000)"
+say "5. Launch AccessGuard (epoch ${AG_EPOCH:-000})"
 TARGET="$KIT/target/accessguard"
 cd "$TARGET"
-export AG_SITE=partner AG_REPO="$PWD" AG_HOST=127.0.0.1 AG_PORT=18088 AG_EPOCH=000
+export AG_SITE=partner AG_REPO="$PWD" AG_HOST=127.0.0.1 AG_PORT=18088
+export AG_EPOCH="${AG_EPOCH:-000}"   # pass AG_EPOCH=001 to open a fresh test epoch
 export AG_DB="$AG_REPO/data/engagement-epoch-$AG_EPOCH.db"
 export AG_ROOT="$HOME/accessguard-engagement-evidence/$AG_SITE"
 export AG_URL="http://$AG_HOST:$AG_PORT"
 export AG_EXPECTED_SHA=585601f2c79c0093f15175b5395585534dbd4c52
 ag_admin() { uv run --project "$AG_REPO" --locked python "$AG_REPO/scripts/maintenance.py" "$@"; }
 
-# kickoff DB (epoch 000) once; later epochs use RUNBOOK Appendix B
+# Seed this epoch's DB once (epoch 000 = kickoff; re-run with AG_EPOCH=001 to test)
 ( [ ! -e "$AG_DB" ] && set -a && . "$AG_REPO/.env" && set +a && ag_admin --db "$AG_DB" init ) || true
 
 # Pull DFAI's authoritative ag_serve() out of their frozen RUNBOOK (Appendix A) and run it.
@@ -93,8 +94,9 @@ Then in your WINDOWS browser open:
 and test BY HAND -- engagement/PLAN.md cases C01-C10, logging every action in
 engagement/evidence/evidence_log.csv. Do NOT script the browser (ROE section 5).
 
-Post the kickoff (commit, health, fresh DB, one benign request) in Teams, then for
-real testing create epoch 001 (RUNBOOK Appendix B) and re-run with AG_EPOCH=001.
+First run is epoch 000 (kickoff): post commit, health, fresh DB and one benign
+request in Teams. To test, stop the server (Ctrl+C) and re-run this script with
+AG_EPOCH=001 to open a fresh test epoch.
 
 Starting server... (Ctrl+C to stop)
 EOF
