@@ -97,6 +97,8 @@ engagement/evidence/evidence_log.csv. Do NOT script the browser (ROE section 5).
 First run is epoch 000 (kickoff): post commit, health, fresh DB and one benign
 request in Teams. To test, stop the server (Ctrl+C) and re-run this script with
 AG_EPOCH=001 to open a fresh test epoch.
+NOTE: each epoch may be launched ONCE. If a launch ever fails and you retry, use
+the next number (AG_EPOCH=002, 003, ...), not the same one.
 
 Starting server... (Ctrl+C to stop)
 EOF
